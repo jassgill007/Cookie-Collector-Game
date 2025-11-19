@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Part 1</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="project.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            display: flex;
+            justify-content: center;
+        }
+
+        .game-wrapper {
+            width: 100%;
+            max-width: 900px;
+            padding: 10px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        canvas {
+            width: 100%;          /* responsive */
+            max-width: 600px;     /* original internal width */
+            height: auto;         /* keep aspect ratio */
+            border: 1px solid #000;
+            background: #fff;
+            touch-action: none;   /* for swipe controls */
+        }
+
+        #fill {
+            font-size: 24px;
+            margin: 5px 0;
+        }
+
+        .controls {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggles {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .dpad {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dpad-row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        button.game-btn {
+            min-width: 60px;
+            min-height: 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #ffffff;
+            cursor: pointer;
+        }
+
+        button.game-btn:active {
+            transform: scale(0.96);
+        }
+
+        #drop-mine-btn {
+            min-width: 120px;
+        }
+
+        #reset-btn {
+            min-width: 100px;
+        }
+    </style>
+</head>
+
+<body onload="setup()" onkeydown="keyPress(event)">
+
+    <div class="game-wrapper">
+        <!-- Canvas + score -->
+        <canvas id="canvas" width="600" height="600"></canvas>
+        <p id="fill">Score: 0</p>
+
+        <!-- All controls -->
+        <div class="controls">
+            <div class="toggles">
+                <label>
+                    <input type="checkbox" id="wallsToggle" checked
+                           onclick="toggleWalls(this.checked)">
+                    Random Walls
+                </label>
+
+                <label>
+                    <input type="checkbox" id="enemyToggle" checked
+                           onclick="toggleEnemyMove(this.checked)">
+                    Enemy Movement
+                </label>
+            </div>
+
+            <!-- Mobile-friendly movement buttons -->
+            <div class="dpad">
+                <button class="game-btn" onclick="mobileMove('ArrowUp')">▲</button>
+                <div class="dpad-row">
+                    <button class="game-btn" onclick="mobileMove('ArrowLeft')">◀</button>
+                    <button class="game-btn" onclick="mobileMove('ArrowDown')">▼</button>
+                    <button class="game-btn" onclick="mobileMove('ArrowRight')">▶</button>
+                </div>
+                <button id="drop-mine-btn" class="game-btn"
+                        onclick="mobileMove('space')">
+                    Drop Mine
+                </button>
+            </div>
+
+            <button id="reset-btn" class="game-btn" onclick="reset()">
+                Reset
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
